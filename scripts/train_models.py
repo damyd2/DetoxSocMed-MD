@@ -163,7 +163,7 @@ def train_transformer(name, checkpoint):
             texts,
             truncation=True,
             padding="max_length",
-            max_length=128,
+            max_length=64,
             return_tensors="pt"
         )
 
@@ -175,7 +175,7 @@ def train_transformer(name, checkpoint):
 
         return DataLoader(
             dataset,
-            batch_size=16,
+            batch_size=8,
             shuffle=shuffle
         )
 
@@ -198,7 +198,7 @@ def train_transformer(name, checkpoint):
     best_f1 = -1
     best_state = None
 
-    for epoch in range(3):
+    for epoch in range(1):
 
         model.train()
         total_loss = 0
@@ -453,7 +453,7 @@ def train_graph(name):
     best_f1 = -1
     best_state = None
 
-    for epoch in range(100):
+    for epoch in range(20):
 
         model.train()
         optimizer.zero_grad()
