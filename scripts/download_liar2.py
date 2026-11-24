@@ -2,22 +2,35 @@ from pathlib import Path
 from datasets import load_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data" / "raw"
 
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+RAW_DIR = ROOT / "data" / "raw"
 
-print("DetoxSocMed-MD: Downloading LIAR2")
+RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-dataset = load_dataset("chengxuphd/liar2")
+DATASET_NAME = "chengxuphd/liar2"
+
+print("Project: DetoxSocMed-MD")
+print("Downloading LIAR2 dataset...")
+
+dataset = load_dataset(DATASET_NAME)
+
+total_records = 0
 
 for split in ["train", "validation", "test"]:
+
+    if split not in dataset:
+        raise ValueError(f"Missing dataset split: {split}")
+
     df = dataset[split].to_pandas()
 
-    output = DATA_DIR / f"{split}.csv"
+    output = RAW_DIR / f"{split}.csv"
 
     df.to_csv(output, index=False)
+
+    total_records += len(df)
 
     print(f"{split}: {len(df)} records")
     print(f"Saved: {output}")
 
-print("Dataset download completed.")
+print(f"Total records: {total_records}")
+print("LIAR2 download completed successfully.")

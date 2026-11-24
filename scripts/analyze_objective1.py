@@ -1,11 +1,15 @@
 from pathlib import Path
 import pandas as pd
+<<<<<<< HEAD
 import numpy as np
+=======
+>>>>>>> 57830de (Add Objective I LIAR2 analysis)
 import matplotlib
 
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
+<<<<<<< HEAD
 import seaborn as sns
 
 # 1. Project configuration
@@ -25,10 +29,20 @@ print("Objective I: Semantic and Contextual Analysis")
 print("=" * 60)
 
 # 2. Load LIAR2 dataset
+=======
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "raw"
+RESULTS = ROOT / "results"
+
+(RESULTS / "tables").mkdir(parents=True, exist_ok=True)
+(RESULTS / "figures").mkdir(parents=True, exist_ok=True)
+>>>>>>> 57830de (Add Objective I LIAR2 analysis)
 
 frames = []
 
 for split in ["train", "validation", "test"]:
+<<<<<<< HEAD
 
     path = DATA_DIR / f"{split}.csv"
 
@@ -86,10 +100,42 @@ print("\nDataset summary:")
 print(summary)
 
 # 5. Class distribution
+=======
+    df = pd.read_csv(DATA / f"{split}.csv")
+    df["split"] = split
+    frames.append(df)
+
+df = pd.concat(frames, ignore_index=True)
+
+df["word_count"] = (
+    df["statement"].fillna("").str.split().str.len()
+)
+
+print("Dataset shape:", df.shape)
+print("\nDataset columns:", df.columns.tolist())
+
+print("\nClass distribution:")
+print(df["label"].value_counts())
+
+print("\nMissing values:")
+print(df.isnull().sum())
+
+print("\nText length statistics:")
+print(df["word_count"].describe())
+
+summary = df.groupby("split").agg(
+    records=("statement", "size"),
+    mean_words=("word_count", "mean"),
+    max_words=("word_count", "max")
+)
+
+summary.to_csv(RESULTS / "tables" / "dataset_summary.csv")
+>>>>>>> 57830de (Add Objective I LIAR2 analysis)
 
 distribution = pd.crosstab(df["label"], df["split"])
 
 distribution.to_csv(
+<<<<<<< HEAD
     TABLE_DIR / "class_distribution.csv"
 )
 
@@ -144,11 +190,18 @@ distribution.plot(
     kind="bar",
     figsize=(10, 6)
 )
+=======
+    RESULTS / "tables" / "class_distribution.csv"
+)
+
+distribution.plot(kind="bar", figsize=(10, 6))
+>>>>>>> 57830de (Add Objective I LIAR2 analysis)
 
 plt.title("LIAR2 Class Distribution")
 plt.xlabel("Truthfulness Label")
 plt.ylabel("Number of Claims")
 plt.tight_layout()
+<<<<<<< HEAD
 
 plt.savefig(
     FIGURE_DIR / "class_distribution.png",
@@ -165,11 +218,21 @@ sns.histplot(
     df["word_count"],
     bins=40
 )
+=======
+plt.savefig(
+    RESULTS / "figures" / "class_distribution.png",
+    dpi=300
+)
+plt.close()
+
+df["word_count"].hist(bins=40, figsize=(10, 6))
+>>>>>>> 57830de (Add Objective I LIAR2 analysis)
 
 plt.title("LIAR2 Text Length Distribution")
 plt.xlabel("Number of Words")
 plt.ylabel("Frequency")
 plt.tight_layout()
+<<<<<<< HEAD
 
 plt.savefig(
     FIGURE_DIR / "text_length.png",
@@ -199,3 +262,13 @@ plt.close()
 print("\nAnalysis completed successfully.")
 print("Tables:", TABLE_DIR)
 print("Figures:", FIGURE_DIR)
+=======
+plt.savefig(
+    RESULTS / "figures" / "text_length.png",
+    dpi=300
+)
+plt.close()
+
+print("\nAnalysis completed.")
+print(summary)
+>>>>>>> 57830de (Add Objective I LIAR2 analysis)
