@@ -1,0 +1,9 @@
+measure,value,interpretation
+Total claims,22962,Existing LIAR2 records across official splits
+Official splits,3,Train / validation / test retained
+Original labels,6,Six source categories preserved in the main distribution table
+Largest original class,"false (6,605; 28.76%)",Largest original label group
+Smallest original class,"true (2,585; 11.26%)",Largest-to-smallest original class ratio: 2.56:1
+Three-class aggregation,False / Suspicious / True,A study-defined label grouping; not a new annotation
+Largest-to-smallest grouped-class ratio,1.60:1,Class weighting is used in model training; mapping alone does not balance classes
+Missing state information,24.57%,Metadata completeness limitation; do not infer missingness at random

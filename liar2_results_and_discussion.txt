@@ -1,0 +1,37 @@
+# LIAR2 model results and discussion
+
+## Results
+
+The three-layer hybrid achieved test accuracy **0.4190**, macro-precision **0.1400**, macro-recall **0.3330**, macro-F1 **0.1970**, weighted F1 **0.2480**, and macro one-vs-rest ROC-AUC **0.5000**. The majority baseline achieved accuracy **0.4190**, macro-F1 **0.1970**, and macro one-vs-rest ROC-AUC **0.5000**. The hybrid and majority baseline have equal macro-F1 on this test split.
+
+The learned variant selected using validation macro-F1 was **two_view_no_graph_mlp** (validation macro-F1 **0.5470**); its held-out test macro-F1 was **0.5420**. Test scores are reported for all variants as ablations, but are not used to select the model.
+
+**Warning:** the hybrid predicted only **False** on the test set. Its score matching the majority baseline reflects single-class prediction, not a useful learned classifier.
+
+Among the three mapped classes, **False** had the highest F1 (0.5910; recall 1.0000; support 963), while **True** had the lowest F1 (0.0000; recall 0.0000; support 602). The largest off-diagonal confusion was **Suspicious predicted as False (731 examples)**.
+
+### Test-set ablation metrics
+
+| model | test_accuracy | test_macro_precision | test_macro_recall | test_macro_f1 | test_weighted_f1 | test_macro_ovr_auc |
+| --- | --- | --- | --- | --- | --- | --- |
+| two_view_no_graph_mlp | 0.552 | 0.563 | 0.54 | 0.542 | 0.561 | 0.71 |
+| hybrid_three_layer | 0.419 | 0.14 | 0.333 | 0.197 | 0.248 | 0.5 |
+| majority_baseline_false | 0.419 | 0.14 | 0.333 | 0.197 | 0.248 | 0.5 |
+
+### Hybrid per-class metrics
+
+| class | precision | recall | f1_score | support |
+| --- | --- | --- | --- | --- |
+| False | 0.419 | 1 | 0.591 | 963 |
+| Suspicious | 0.0 | 0 | 0.0 | 731 |
+| True | 0.0 | 0 | 0.0 | 602 |
+
+## Discussion
+
+The results describe a single run on the held-out LIAR2 test split after checkpoint selection by validation macro-F1. The macro-F1 difference versus the majority baseline is +0.00 percentage points, while the accuracy difference is +0.00 percentage points. Macro-F1 weights False, Suspicious, and True equally despite unequal support; macro OVR ROC-AUC summarizes ranking performance from predicted probabilities and should be interpreted alongside threshold-dependent scores.
+
+Class-level results are not uniform: False is the strongest class by F1 and True is the weakest. The largest confusion (Suspicious predicted as False (731 examples)) identifies an error pattern for further inspection, not proof of why the model made those errors. The model combines frozen SBERT text features, three-layer MLP/metadata representations, a weighted speaker-subject-context relation GCN, and learned gated fusion; the ablation table should be used to assess whether each component contributes on this split.
+
+## Limitations and reporting cautions
+
+The three-class mapping is a study-defined aggregation of the six LIAR2 labels and removes distinctions between adjacent veracity levels. LIAR2 does not provide a social propagation network, so the metadata graph represents claim co-occurrence relations rather than retweets or user interactions. Results from one seed are descriptive; they do not establish statistical significance, superiority over MV-SupGCN, or generalization to other datasets. Report repeated-seed variation and run a matched baseline before making such claims.

@@ -1,0 +1,2 @@
+model,text_branch_macro_f1,metadata_branch_macro_f1,mean_text_gate,mean_metadata_gate,gate_entropy,predicted_pants-fire,predicted_false,predicted_barely-true,predicted_half-true,predicted_mostly-true,predicted_true
+hybrid_three_layer,0.16955771077595416,0.2651132228126268,0.06144160032272339,0.9385584592819214,0.22721238434314728,233,485,579,273,288,438

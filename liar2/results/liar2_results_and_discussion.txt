@@ -1,0 +1,60 @@
+# LIAR2 model results and discussion
+
+## Results
+
+The three-layer hybrid achieved test accuracy **0.4194** and macro-F1 **0.1970** (weighted F1 **0.2479**). The majority baseline achieved accuracy **0.4194** and macro-F1 **0.1970**. The hybrid and majority baseline have equal macro-F1 on this test split.
+
+**Warning:** the hybrid predicted only **False** on the test set. Its score matching the majority baseline reflects single-class prediction, not a useful learned classifier.
+
+Among the three mapped classes, **False** had the highest F1 (0.5910; recall 1.0000; support 963), while **True** had the lowest F1 (0.0000; recall 0.0000; support 602). The largest off-diagonal confusion was **Suspicious predicted as False (731 examples)**.
+
+### False versus True: focused results
+
+| class | total_claims | dataset_share_pct | test_support |
+| --- | --- | --- | --- |
+| False | 9636 | 41.96 | 963 |
+| True | 6014 | 26.19 | 602 |
+
+| model | class | precision | recall | f1_score | support |
+| --- | --- | --- | --- | --- | --- |
+| hybrid_three_layer | False | 0.4194 | 1.0 | 0.591 | 963 |
+| two_view_no_graph_mlp | False | 0.7914 | 0.595 | 0.6793 | 963 |
+| hybrid_three_layer | True | 0.0 | 0.0 | 0.0 | 602 |
+| two_view_no_graph_mlp | True | 0.4722 | 0.4369 | 0.4538 | 602 |
+
+### False versus True: discussion
+
+In this study's three-class mapping, False combines pants-fire and false, while True combines mostly-true and true. The full dataset contains 9,636 False claims (42.0%) and 6,014 True claims (26.2%); the held-out test split contains 963 and 602, respectively. False is therefore more common, but this class imbalance alone does not explain the hybrid's behavior.
+
+The hybrid correctly identified 100.0% of False test claims (precision 0.419; F1 0.591) but identified 0.0% of True claims (precision 0.000; F1 0.000). Its prediction collapse to False means all 602 actual True claims were missed. Its 41.9% accuracy equals the False-class share of the test set and does not show that the model distinguishes veracity.
+
+The model selected by validation macro-F1 (two_view_no_graph_mlp) provides a more balanced reference: False precision/recall/F1 were 0.791/0.595/0.679; True precision/recall/F1 were 0.472/0.437/0.454. The saved hybrid run did not convert its text and metadata views into useful separation of False and True claims. The stronger False score and weaker True score in the reference model indicate that True claims remain harder to identify in this split, but one seed cannot establish the cause or generality of that pattern.
+
+### Test-set ablation metrics
+
+| model | test_accuracy | test_macro_precision | test_macro_recall | test_macro_f1 | test_weighted_f1 |
+| --- | --- | --- | --- | --- | --- |
+| two_view_no_graph_mlp | 0.5518 | 0.5627 | 0.5405 | 0.5423 | 0.5611 |
+| statement_only_gcn | 0.5148 | 0.4967 | 0.4964 | 0.4966 | 0.515 |
+| two_view_gcn | 0.5096 | 0.4866 | 0.4949 | 0.4744 | 0.4971 |
+| metadata_only_gcn | 0.4639 | 0.5119 | 0.4688 | 0.4602 | 0.4791 |
+| hybrid_three_layer | 0.4194 | 0.1398 | 0.3333 | 0.197 | 0.2479 |
+| majority_baseline_false | 0.4194 | 0.1398 | 0.3333 | 0.197 | 0.2479 |
+
+### Hybrid per-class metrics
+
+| class | precision | recall | f1_score | support |
+| --- | --- | --- | --- | --- |
+| False | 0.4194 | 1.0 | 0.591 | 963 |
+| Suspicious | 0.0 | 0.0 | 0.0 | 731 |
+| True | 0.0 | 0.0 | 0.0 | 602 |
+
+## Discussion
+
+The results describe a single run on the held-out LIAR2 test split after checkpoint selection by validation macro-F1. The macro-F1 difference versus the majority baseline is +0.00 percentage points, while the accuracy difference is +0.00 percentage points. Macro-F1 is especially informative here because it weights False, Suspicious, and True equally despite their unequal support.
+
+Class-level results are not uniform: False is the strongest class by F1 and True is the weakest. The largest confusion (Suspicious predicted as False (731 examples)) identifies an error pattern for further inspection, not proof of why the model made those errors. The model combines frozen SBERT text features, three-layer MLP/metadata representations, a weighted speaker-subject-context relation GCN, and learned gated fusion; the ablation table should be used to assess whether each component contributes on this split.
+
+## Limitations and reporting cautions
+
+The three-class mapping is a study-defined aggregation of the six LIAR2 labels and removes distinctions between adjacent veracity levels. LIAR2 does not provide a social propagation network, so the metadata graph represents claim co-occurrence relations rather than retweets or user interactions. Results from one seed are descriptive; they do not establish statistical significance, superiority over MV-SupGCN, or generalization to other datasets. Report repeated-seed variation and run a matched baseline before making such claims.

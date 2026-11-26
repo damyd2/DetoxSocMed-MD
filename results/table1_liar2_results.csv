@@ -1,0 +1,8 @@
+Model,Accuracy,Macro-F1,MCC,ROC-AUC
+TF-IDF + SVM,Pending,Pending,Pending,Pending
+DistilBERT,Pending,Pending,Pending,Pending
+RoBERTa,Pending,Pending,Pending,Pending
+GCN,Pending,Pending,Pending,Pending
+GraphSAGE,Pending,Pending,Pending,Pending
+Three-layer GAT,Pending,Pending,Pending,Pending
+DFTQXSOCMFD-MD,Pending,Pending,Pending,Pending
