@@ -1,0 +1,8 @@
+Dataset,Records,Features
+View 1,22962,384
+View 2,22962,384
+Labels,22962,1
+Training,18369,384
+Validation,2297,384
+Testing,2296,384
+Removed records,0,0
