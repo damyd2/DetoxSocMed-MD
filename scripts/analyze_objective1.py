@@ -3,7 +3,6 @@ import pandas as pd
 <<<<<<< HEAD
 import numpy as np
 =======
->>>>>>> 57830de (Add Objective I LIAR2 analysis)
 import matplotlib
 
 matplotlib.use("Agg")
@@ -37,7 +36,6 @@ RESULTS = ROOT / "results"
 
 (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
 (RESULTS / "figures").mkdir(parents=True, exist_ok=True)
->>>>>>> 57830de (Add Objective I LIAR2 analysis)
 
 frames = []
 
@@ -130,7 +128,6 @@ summary = df.groupby("split").agg(
 )
 
 summary.to_csv(RESULTS / "tables" / "dataset_summary.csv")
->>>>>>> 57830de (Add Objective I LIAR2 analysis)
 
 distribution = pd.crosstab(df["label"], df["split"])
 
@@ -195,7 +192,6 @@ distribution.plot(
 )
 
 distribution.plot(kind="bar", figsize=(10, 6))
->>>>>>> 57830de (Add Objective I LIAR2 analysis)
 
 plt.title("LIAR2 Class Distribution")
 plt.xlabel("Truthfulness Label")
@@ -226,7 +222,6 @@ plt.savefig(
 plt.close()
 
 df["word_count"].hist(bins=40, figsize=(10, 6))
->>>>>>> 57830de (Add Objective I LIAR2 analysis)
 
 plt.title("LIAR2 Text Length Distribution")
 plt.xlabel("Number of Words")
@@ -271,4 +266,3 @@ plt.close()
 
 print("\nAnalysis completed.")
 print(summary)
->>>>>>> 57830de (Add Objective I LIAR2 analysis)
