@@ -1,0 +1,613 @@
+topic,subject_tag,claims
+Economics,economy,1852
+Economics,taxes,1657
+Economics,jobs,1147
+Economics,federal budget,1130
+Economics,state budget,1035
+Economics,education,468
+Economics,health care,455
+Economics,workers,443
+Economics,campaign finance,335
+Economics,income,310
+Economics,poverty,294
+Economics,deficit,286
+Economics,candidate biography,227
+Economics,social security,224
+Economics,trade,214
+Economics,labor,210
+Economics,debt,199
+Economics,facebook fact-checks,192
+Economics,history,190
+Economics,states,184
+Economics,housing,167
+Economics,corporations,166
+Economics,stimulus,166
+Economics,punditfact,165
+Economics,message machine 2012,161
+Economics,energy,160
+Economics,transportation,158
+Economics,medicare,153
+Economics,financial regulation,148
+Economics,elections,145
+Economics,environment,145
+Economics,corrections and updates,139
+Economics,foreign policy,136
+Economics,city budget,124
+Economics,women,123
+Economics,message machine 2010,122
+Economics,small business,121
+Economics,military,117
+Economics,congress,116
+Economics,immigration,111
+Economics,legal issues,102
+Economics,public health,101
+Economics,children,98
+Economics,city government,98
+Economics,families,97
+Economics,government regulation,94
+Economics,coronavirus,88
+Economics,pundits,87
+Economics,crime,85
+Economics,medicaid,85
+Economics,wealth,84
+Economics,retirement,82
+Economics,climate change,81
+Economics,county budget,78
+Economics,unions,70
+Economics,voting record,64
+Economics,criminal justice,62
+Economics,regulation,61
+Economics,china,60
+Economics,this week - abc news,60
+Economics,race and ethnicity,59
+Economics,ethics,57
+Economics,agriculture,56
+Economics,county government,53
+Economics,infrastructure,46
+Economics,pensions,46
+Economics,public safety,45
+Economics,welfare,44
+Economics,cap and trade,42
+Economics,transparency,40
+Economics,abortion,39
+Economics,gas prices,38
+Economics,negative campaigning,38
+Economics,new hampshire 2012,38
+Economics,sports,38
+Economics,population,34
+Economics,global news service,33
+Economics,ad watch,31
+Economics,bankruptcy,31
+Economics,bipartisanship,31
+Economics,technology,29
+Economics,civil rights,28
+Economics,message machine 2014,28
+Economics,homeland security,27
+Economics,polls and public opinion,27
+Economics,science,26
+Economics,debates,24
+Economics,food,23
+Economics,tourism,23
+Economics,drugs,22
+Economics,guns,22
+Economics,the 2018 california governor's race,22
+Economics,veterans,22
+Economics,recreation,21
+Economics,water,21
+Economics,disability,18
+Economics,lgbtq,18
+Economics,terrorism,18
+Economics,wisconsin,18
+Economics,iraq,17
+Economics,bush administration,16
+Economics,gambling,16
+Economics,human rights,15
+Economics,public service,15
+Economics,religion,15
+Economics,weather,15
+Economics,animals,14
+Economics,florida,14
+Economics,urban,14
+Economics,afghanistan,13
+Economics,census,13
+Economics,fake news,13
+Economics,natural disasters,13
+Economics,oil spill,13
+Economics,sexuality,13
+Economics,baseball,12
+Economics,occupy wall street,12
+Economics,homeless,11
+Economics,consumer safety,9
+Economics,marijuana,9
+Economics,marriage,9
+Economics,alcohol,8
+Economics,privacy issues,8
+Economics,supreme court,8
+Economics,pop culture,7
+Economics,israel,6
+Economics,california,5
+Economics,ukraine,5
+Economics,national,4
+Economics,new york,4
+Economics,pennsylvania,4
+Economics,russia,4
+Economics,arizona,3
+Economics,ask politifact,3
+Economics,ebola,3
+Economics,food safety,3
+Economics,florida amendments,2
+Economics,health check,2
+Economics,iran,2
+Economics,kagan nomination,2
+Economics,lottery,2
+Economics,nbc,2
+Economics,patriotism,2
+Economics,space,2
+Economics,autism,1
+Economics,border security,1
+Economics,fires,1
+Economics,impeachment,1
+Economics,iowa,1
+Economics,islam,1
+Economics,jan. 6,1
+Economics,katrina,1
+Economics,michigan,1
+Economics,missouri,1
+Economics,nevada,1
+Economics,north carolina,1
+Economics,nuclear,1
+Economics,obama birth certificate,1
+Economics,ohio,1
+Economics,redistricting,1
+Economics,tampa bay 10 news,1
+Economics,texas,1
+Health,health care,2023
+Health,coronavirus,1488
+Health,public health,1183
+Health,facebook fact-checks,1163
+Health,abortion,491
+Health,medicare,334
+Health,drugs,255
+Health,federal budget,234
+Health,medicaid,179
+Health,taxes,173
+Health,punditfact,168
+Health,women,149
+Health,children,138
+Health,corrections and updates,137
+Health,health check,128
+Health,economy,125
+Health,state budget,115
+Health,legal issues,98
+Health,education,96
+Health,government regulation,96
+Health,crime,93
+Health,immigration,86
+Health,pundits,83
+Health,science,83
+Health,congress,81
+Health,message machine 2012,77
+Health,social security,77
+Health,states,75
+Health,marijuana,70
+Health,elections,56
+Health,candidate biography,55
+Health,guns,51
+Health,jobs,50
+Health,criminal justice,48
+Health,public safety,48
+Health,families,47
+Health,environment,46
+Health,voting record,46
+Health,poverty,45
+Health,fake news,44
+Health,workers,41
+Health,history,40
+Health,message machine 2010,39
+Health,polls and public opinion,37
+Health,global news service,36
+Health,religion,36
+Health,sports,36
+Health,supreme court,35
+Health,veterans,35
+Health,military,33
+Health,technology,33
+Health,regulation,32
+Health,sexuality,29
+Health,foreign policy,27
+Health,retirement,27
+Health,ad watch,25
+Health,china,25
+Health,deficit,25
+Health,stimulus,24
+Health,animals,22
+Health,corporations,22
+Health,ebola,22
+Health,race and ethnicity,22
+Health,homeland security,21
+Health,agriculture,20
+Health,climate change,20
+Health,welfare,20
+Health,food,19
+Health,income,19
+Health,lgbtq,19
+Health,debates,18
+Health,energy,18
+Health,food safety,18
+Health,campaign finance,17
+Health,small business,17
+Health,water,17
+Health,privacy issues,16
+Health,debt,15
+Health,labor,15
+Health,pennsylvania,15
+Health,alcohol,14
+Health,housing,13
+Health,message machine 2014,13
+Health,terrorism,13
+Health,this week - abc news,13
+Health,civil rights,12
+Health,consumer safety,12
+Health,bipartisanship,11
+Health,new hampshire 2012,11
+Health,unions,11
+Health,wisconsin,11
+Health,ethics,10
+Health,florida,10
+Health,transportation,10
+Health,disability,9
+Health,human rights,9
+Health,texas,9
+Health,border security,8
+Health,city government,8
+Health,new york,8
+Health,pop culture,8
+Health,financial regulation,7
+Health,israel,7
+Health,recreation,7
+Health,ask politifact,6
+Health,census,6
+Health,county government,6
+Health,infrastructure,6
+Health,natural disasters,6
+Health,trade,6
+Health,wealth,6
+Health,arizona,5
+Health,iraq,5
+Health,negative campaigning,5
+Health,urban,5
+Health,weather,5
+Health,bankruptcy,4
+Health,gas prices,4
+Health,tampa bay 10 news,4
+Health,the 2018 california governor's race,4
+Health,autism,3
+Health,california,3
+Health,cap and trade,3
+Health,city budget,3
+Health,county budget,3
+Health,homeless,3
+Health,marriage,3
+Health,national,3
+Health,pensions,3
+Health,population,3
+Health,ukraine,3
+Health,after the fact,2
+Health,fires,2
+Health,florida amendments,2
+Health,illinois,2
+Health,islam,2
+Health,michigan,2
+Health,nevada,2
+Health,new jersey,2
+Health,occupy wall street,2
+Health,patriotism,2
+Health,russia,2
+Health,transparency,2
+Health,afghanistan,1
+Health,baseball,1
+Health,constitutional amendments,1
+Health,iowa,1
+Health,iran,1
+Health,north carolina,1
+Health,nuclear,1
+Health,oil spill,1
+Health,oregon,1
+Health,space,1
+Health,vermont,1
+Health,virginia,1
+Health,voter id laws,1
+Other,facebook fact-checks,2299
+Other,fake news,667
+Other,education,655
+Other,punditfact,577
+Other,crime,500
+Other,energy,419
+Other,environment,392
+Other,criminal justice,289
+Other,history,284
+Other,climate change,227
+Other,transportation,219
+Other,race and ethnicity,179
+Other,corrections and updates,165
+Other,religion,160
+Other,children,134
+Other,sports,134
+Other,ethics,131
+Other,lgbtq,121
+Other,ukraine,118
+Other,public safety,110
+Other,civil rights,101
+Other,russia,100
+Other,pundits,99
+Other,technology,95
+Other,science,91
+Other,polls and public opinion,90
+Other,iraq,86
+Other,pop culture,76
+Other,animals,68
+Other,agriculture,67
+Other,weather,67
+Other,women,65
+Other,space,62
+Other,food,61
+Other,gas prices,57
+Other,stimulus,57
+Other,impeachment,54
+Other,infrastructure,49
+Other,marriage,48
+Other,message machine 2012,48
+Other,message machine 2010,47
+Other,water,47
+Other,families,46
+Other,sexuality,45
+Other,oil spill,44
+Other,regulation,44
+Other,population,42
+Other,labor,39
+Other,patriotism,38
+Other,transparency,38
+Other,bipartisanship,37
+Other,marijuana,37
+Other,veterans,36
+Other,fires,34
+Other,nuclear,34
+Other,china,33
+Other,corporations,33
+Other,food safety,33
+Other,islam,33
+Other,jan. 6,33
+Other,homeland security,32
+Other,afghanistan,29
+Other,israel,29
+Other,iran,28
+Other,welfare,27
+Other,census,26
+Other,debates,26
+Other,privacy issues,25
+Other,recreation,24
+Other,unions,24
+Other,consumer safety,23
+Other,gambling,23
+Other,natural disasters,23
+Other,this week - abc news,22
+Other,human rights,21
+Other,redistricting,21
+Other,alcohol,20
+Other,obama birth certificate,20
+Other,bush administration,18
+Other,public service,18
+Other,tourism,16
+Other,wealth,16
+Other,new hampshire 2012,13
+Other,ad watch,12
+Other,baseball,12
+Other,pensions,12
+Other,global news service,11
+Other,retirement,11
+Other,border security,9
+Other,death penalty,9
+Other,florida,9
+Other,florida amendments,9
+Other,homeless,9
+Other,message machine 2014,9
+Other,urban,9
+Other,bankruptcy,8
+Other,new york,8
+Other,wisconsin,8
+Other,after the fact,7
+Other,california,6
+Other,disability,6
+Other,pennsylvania,6
+Other,texas,6
+Other,lottery,5
+Other,occupy wall street,5
+Other,arizona,4
+Other,ask politifact,4
+Other,national,4
+Other,the 2018 california governor's race,4
+Other,constitutional amendments,3
+Other,good enough to be true,3
+Other,illinois,3
+Other,ohio,3
+Other,politifact en español,3
+Other,virginia,3
+Other,iowa,2
+Other,autism,1
+Other,ebola,1
+Other,michigan,1
+Other,north carolina,1
+Other,politifact's top promises,1
+Other,vermont,1
+Politics,elections,1724
+Politics,immigration,1222
+Politics,candidate biography,1012
+Politics,facebook fact-checks,899
+Politics,foreign policy,833
+Politics,guns,756
+Politics,legal issues,746
+Politics,military,606
+Politics,congress,558
+Politics,crime,493
+Politics,punditfact,489
+Politics,terrorism,469
+Politics,states,455
+Politics,campaign finance,335
+Politics,government regulation,329
+Politics,health care,326
+Politics,homeland security,319
+Politics,economy,310
+Politics,history,299
+Politics,voting record,295
+Politics,taxes,262
+Politics,criminal justice,261
+Politics,corrections and updates,249
+Politics,federal budget,243
+Politics,supreme court,218
+Politics,city government,206
+Politics,education,206
+Politics,public health,172
+Politics,jobs,162
+Politics,state budget,158
+Politics,fake news,142
+Politics,public safety,133
+Politics,coronavirus,124
+Politics,ethics,123
+Politics,message machine 2012,122
+Politics,pundits,119
+Politics,abortion,118
+Politics,children,114
+Politics,workers,113
+Politics,environment,111
+Politics,civil rights,108
+Politics,negative campaigning,108
+Politics,energy,105
+Politics,women,105
+Politics,religion,100
+Politics,race and ethnicity,98
+Politics,message machine 2010,96
+Politics,county government,80
+Politics,polls and public opinion,79
+Politics,regulation,79
+Politics,nuclear,73
+Politics,iraq,72
+Politics,trade,72
+Politics,afghanistan,71
+Politics,city budget,68
+Politics,lgbtq,68
+Politics,bipartisanship,67
+Politics,drugs,67
+Politics,corporations,64
+Politics,transportation,64
+Politics,labor,63
+Politics,technology,62
+Politics,families,61
+Politics,human rights,60
+Politics,transparency,57
+Politics,poverty,56
+Politics,border security,53
+Politics,jan. 6,52
+Politics,financial regulation,51
+Politics,veterans,46
+Politics,income,45
+Politics,medicare,45
+Politics,population,45
+Politics,climate change,44
+Politics,this week - abc news,44
+Politics,wisconsin,44
+Politics,unions,43
+Politics,ad watch,42
+Politics,county budget,42
+Politics,deficit,42
+Politics,china,41
+Politics,global news service,41
+Politics,debt,39
+Politics,housing,39
+Politics,debates,38
+Politics,ukraine,38
+Politics,sexuality,37
+Politics,israel,36
+Politics,russia,36
+Politics,small business,36
+Politics,social security,36
+Politics,redistricting,34
+Politics,pennsylvania,32
+Politics,national,31
+Politics,impeachment,30
+Politics,marijuana,29
+Politics,wealth,29
+Politics,agriculture,28
+Politics,arizona,27
+Politics,islam,26
+Politics,message machine 2014,26
+Politics,infrastructure,25
+Politics,pensions,25
+Politics,sports,25
+Politics,welfare,25
+Politics,animals,24
+Politics,new hampshire 2012,24
+Politics,pop culture,24
+Politics,florida,23
+Politics,patriotism,23
+Politics,privacy issues,23
+Politics,stimulus,23
+Politics,water,23
+Politics,retirement,22
+Politics,voter id laws,22
+Politics,census,21
+Politics,recreation,21
+Politics,science,21
+Politics,the 2018 california governor's race,19
+Politics,consumer safety,18
+Politics,bankruptcy,16
+Politics,disability,16
+Politics,medicaid,16
+Politics,food,15
+Politics,public service,15
+Politics,bush administration,14
+Politics,obama birth certificate,14
+Politics,alcohol,13
+Politics,texas,13
+Politics,gas prices,12
+Politics,marriage,12
+Politics,michigan,12
+Politics,weather,12
+Politics,kagan nomination,11
+Politics,constitutional amendments,10
+Politics,iran,10
+Politics,sotomayor nomination,10
+Politics,ebola,9
+Politics,natural disasters,9
+Politics,oil spill,9
+Politics,party support,9
+Politics,new york,8
+Politics,food safety,7
+Politics,ohio,7
+Politics,california,6
+Politics,fires,6
+Politics,florida amendments,6
+Politics,health check,6
+Politics,homeless,6
+Politics,urban,6
+Politics,virginia,6
+Politics,cap and trade,5
+Politics,gambling,5
+Politics,nevada,5
+Politics,space,5
+Politics,ask politifact,4
+Politics,baseball,4
+Politics,occupy wall street,4
+Politics,tourism,4
+Politics,death penalty,3
+Politics,iowa,3
+Politics,new jersey,3
+Politics,tampa bay 10 news,3
+Politics,georgia,2
+Politics,nbc,2
+Politics,after the fact,1
+Politics,autism,1
+Politics,illinois,1
+Politics,katrina,1
+Politics,oregon,1
+Politics,politifact en español,1
+Politics,vermont,1

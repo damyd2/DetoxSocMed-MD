@@ -1,0 +1,5 @@
+topic,unique_claims,train,validation,test,share_of_all_claims_pct,topic_membership_note
+Economics,6790,5429,672,689,29.57,Topics may overlap when subject tags span domains.
+Health,4541,3656,439,446,19.78,Topics may overlap when subject tags span domains.
+Politics,8039,6438,803,798,35.01,Topics may overlap when subject tags span domains.
+Other,6386,5097,644,645,27.81,Topics may overlap when subject tags span domains.
