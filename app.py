@@ -459,7 +459,7 @@ def prepare_data():
 
     return df
 PROJECT_DIR = Path(__file__).resolve().parent.parent.parent
-OUTPUT_DIR = PROJECT_DIR / "processed"
+OUTPUT_DIR = Path(__file__).resolve().parent / "processed"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 from pathlib import Path
@@ -468,9 +468,9 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parent
 
 DATA_DIR = PROJECT_DIR / "data"
-OUTPUT_DIR = PROJECT_DIR / "processed"
+OUTPUT_DIR = Path(__file__).resolve().parent / "processed"
 
-OUTPUT_DIR = Path("/processed")
+OUTPUT_DIR = Path(__file__).resolve().parent / "processed"
 
 print("PROJECT_DIR:", PROJECT_DIR)
 print("OUTPUT_DIR:", OUTPUT_DIR)
@@ -488,7 +488,7 @@ import pandas as pd
 # This script is located at:
 # /workspaces/liar2-main/scripts/prepare_data.py
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parent
 
 DATA_DIR = PROJECT_DIR / "data"
 OUTPUT_DIR = PROJECT_DIR / "processed"
@@ -535,6 +535,12 @@ LABEL_MAP = {
     "half-true": 1,
     "mostly-true": 2,
     "true": 2,
+    "0": 0,
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
 }
 
 CLASS_NAMES = {
@@ -556,9 +562,13 @@ def find_dataset(split):
     }
 
     search_dirs = [
+        PROJECT_DIR,
         DATA_DIR,
-        PROJECT_DIR / "liar2" / "data",
+        DATA_DIR / "raw",
         PROJECT_DIR / "liar2",
+        PROJECT_DIR / "liar2" / "data",
+        PROJECT_DIR / "liar2" / "liar2",
+        PROJECT_DIR / "external" / "liar2" / "liar2",
     ]
 
     for directory in search_dirs:
@@ -619,6 +629,8 @@ def load_dataset(split):
         .str.lower()
         .str.replace("_", "-", regex=False)
     )
+
+    numeric_labels = pd.to_numeric(df["label"], errors="coerce")
 
     unknown = set(df["label"]) - set(LABEL_MAP)
 
@@ -682,3 +694,31 @@ def prepare_data():
 
 if __name__ == "__main__":
     prepare_data()
+
+
+# INTEGRATED_RESEARCH_PLATFORMS
+
+import streamlit as st
+
+st.sidebar.divider()
+st.sidebar.header("Research Environment")
+
+st.sidebar.link_button(
+    "GitHub Repository",
+    "https://github.com/damyd2/DetoxSocMed-MD"
+)
+
+st.sidebar.link_button(
+    "Google Colab Analysis",
+    "https://colab.research.google.com/drive/"
+    "1H_d510qqMe4XC0FpsUWj189nOX03b97B"
+)
+
+st.sidebar.link_button(
+    "Visual Studio Code",
+    "https://github.com/codespaces"
+)
+
+st.sidebar.caption(
+    "DetoxSocMed-MD | LIAR2 Research"
+)
