@@ -16,3 +16,11 @@ data/raw/
 data/processed/
 models/
 results/logs/
+.venv/
+__pycache__/
+.env
+data/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
