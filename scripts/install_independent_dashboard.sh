@@ -12,6 +12,38 @@ URL="http://127.0.0.1:8502"
 MARKER="# DetoxSocMed independent dashboard 8502"
 mkdir -p "$STATE"
 health() { curl -fsS --max-time 3 "$URL/_stcore/health" 2>/dev/null; }
+# Identify exactly one listener belonging to this repository's Streamlit app.
+dashboard_pid() {
+  python3 - "$APP" <<'PY'
+import os, pathlib, re, subprocess, sys
+try:
+    output = subprocess.check_output(
+        ["ss", "-H", "-ltnp", "sport = :8502"], text=True
+    )
+    pids = set(re.findall(r"pid=(\d+),", output))
+    if len(pids) != 1:
+        raise ValueError("Could not identify exactly one listening process")
+    pid = pids.pop()
+    proc = pathlib.Path("/proc") / pid
+    if proc.stat().st_uid != os.getuid():
+        raise ValueError("Listener is not owned by the current user")
+    args = [os.fsdecode(x) for x in (proc / "cmdline").read_bytes().split(b"\0") if x]
+    run = args.index("run")
+    if run < 1 or pathlib.Path(args[run-1]).name not in ("streamlit", "streamlit.exe"):
+        raise ValueError("Listener is not a Streamlit run process")
+    target = pathlib.Path(args[run+1])
+    if not target.is_absolute():
+        target = pathlib.Path(os.readlink(proc / "cwd")) / target
+    if target.resolve() != pathlib.Path(sys.argv[1]).resolve():
+        raise ValueError("Listener serves a different application")
+    # Include process start time to detect PID reuse before sending a signal.
+    start = (proc / "stat").read_text().rsplit(")", 1)[1].split()[19]
+    print(pid + ":" + start)
+except (OSError, ValueError, IndexError, subprocess.SubprocessError) as exc:
+    print(f"Safe migration refused: {exc}", file=sys.stderr)
+    sys.exit(1)
+PY
+}
 case "${1:-install}" in
   run)
     # Cron and manual launches share this lock. Never terminate unrelated processes.
@@ -28,12 +60,18 @@ case "${1:-install}" in
   status)
     if result="$(health)" && [[ "$result" == "ok" ]]; then
       printf 'Dashboard health: %s\nURL: %s/\n' "$result" "$URL"
+      if ! flock -n "$STATE/8502.lock" true && crontab -l 2>/dev/null | grep -Fq "$MARKER"; then
+        echo 'Cron supervision: configured; dashboard lock held.'
+      else
+        echo 'Cron supervision: not confirmed (dashboard may be running independently).'
+      fi
       exit 0
     fi
     echo "Dashboard not responding. Inspect $STATE/dashboard.log" >&2
     exit 1
     ;;
-  install)
+  install|migrate)
+    old=""; mode="${1:-install}"
     for cmd in python3 curl flock crontab nohup ps grep; do
       command -v "$cmd" >/dev/null || { echo "Missing prerequisite: $cmd" >&2; exit 1; }
     done
@@ -51,12 +89,22 @@ case "${1:-install}" in
     # An existing listener is acceptable only if it uses our supervisor lock.
     if health >/dev/null; then
       if flock -n "$STATE/8502.lock" true; then
-        echo "Port 8502 already serves Streamlit outside this installer. Stop only that confirmed dashboard process, or leave it running; no process was killed." >&2
-        exit 1
+        if [[ "$mode" != migrate ]]; then
+          echo "Port 8502 is already serving Streamlit. Run: bash $SELF migrate" >&2
+          exit 1
+        fi
+        command -v ss >/dev/null || { echo "Missing ss (iproute2); no process was killed." >&2; exit 1; }
+        old="$(dashboard_pid)"
+        echo "Confirmed existing DetoxSocMed process PID: ${old%%:*}"
+        echo "Migration briefly stops the current dashboard and starts Cron management."
+        read -r -p "Type MIGRATE to continue: " answer
+        [[ "$answer" == MIGRATE ]] || { echo "Cancelled; no process was killed."; exit 1; }
       fi
     fi
     if [[ ! -x "$VENV/bin/python" ]]; then python3 -m venv "$VENV"; fi
-    "$VENV/bin/python" -m pip install 'streamlit>=1.37,<2' pandas plotly
+    if ! "$VENV/bin/python" -c 'import streamlit, pandas, plotly' >/dev/null 2>&1; then
+      "$VENV/bin/python" -m pip install 'streamlit>=1.37,<2' pandas plotly
+    fi
     if [[ -n "${DETOXSOCMED_COLAB_URL:-}" ]]; then
       printf '%s\n' "$DETOXSOCMED_COLAB_URL" > "$STATE/colab-url"
     fi
@@ -69,6 +117,16 @@ case "${1:-install}" in
     fi
     grep -vF "$MARKER" "$tmp/old" >"$tmp/new" || [[ "$?" -eq 1 ]]
     printf "* * * * * DETOXSOCMED_STATE_DIR='%s' /bin/bash '%s' run >> '%s/dashboard.log' 2>&1 %s\n" "$STATE" "$SELF" "$STATE" "$MARKER" >>"$tmp/new"
+    if [[ -n "$old" ]]; then
+      # Revalidate both app and process identity immediately before termination.
+      [[ "$(dashboard_pid)" == "$old" ]] || { echo "Listener changed; no process was killed." >&2; exit 1; }
+      kill -TERM "${old%%:*}"
+      for ((i=0; i<20; i++)); do
+        [[ -z "$(ss -H -ltn 'sport = :8502')" ]] && break
+        sleep 1
+      done
+      [[ -z "$(ss -H -ltn 'sport = :8502')" ]] || { echo "Port 8502 is still occupied; inspect the old supervisor. No other process was killed." >&2; exit 1; }
+    fi
     crontab "$tmp/new"
     nohup /bin/bash "$SELF" run >>"$STATE/dashboard.log" 2>&1 </dev/null &
     for ((i=0; i<30; i++)); do
@@ -82,5 +140,5 @@ case "${1:-install}" in
     echo "Dashboard startup not verified. Inspect $STATE/dashboard.log; cron will retry." >&2
     exit 1
     ;;
-  *) echo "Usage: bash $SELF {install|run|status}" >&2; exit 2 ;;
+  *) echo "Usage: bash $SELF {install|migrate|run|status}" >&2; exit 2 ;;
 esac
