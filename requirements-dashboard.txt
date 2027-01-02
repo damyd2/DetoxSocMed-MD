@@ -1,8 +1,0 @@
-streamlit>=1.37
-pandas
-numpy
-plotly
-scikit-learn
-sqlalchemy
-psycopg2-binary
-argon2-cffi
