@@ -1,0 +1,238 @@
+{
+  "protocol": "reviewer_classical_v1",
+  "kind": "historical_archive_recovery",
+  "archive_sha256": "dc375bc2213d3266a8b34f161495900aa7073f52b048b895e9302e892ed4376c",
+  "dataset_manifest": {
+    "input_sha256": "48c7ac53fa9f0855fa5992d3d841d43a6334823c7490bf8a510a415fbb294d50",
+    "projected_fields": [
+      "id",
+      "label",
+      "statement",
+      "date",
+      "subject",
+      "speaker",
+      "speaker_description",
+      "state_info",
+      "context"
+    ],
+    "source_blobs": {
+      "train.csv": "04f04bab73c9d17e243db509c7983aea09eb8cbf",
+      "valid.csv": "606912d36111d55ecb260c9f8cd303ab75190fe8",
+      "test.csv": "0e7fc1014b87d2facf2d60aa10882f768e99760b"
+    },
+    "split_counts": {
+      "train": [
+        2425,
+        5284,
+        2882,
+        2967,
+        2743,
+        2068
+      ],
+      "validation": [
+        303,
+        661,
+        361,
+        371,
+        343,
+        258
+      ],
+      "test": [
+        303,
+        660,
+        360,
+        371,
+        343,
+        259
+      ]
+    },
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "verified_test_blob": "0e7fc1014b87d2facf2d60aa10882f768e99760b",
+  "verified_run_count": 20,
+  "seed_evidence": [
+    {
+      "model": "Logistic Regression",
+      "classes": 3,
+      "seed": 42,
+      "macro_f1_pct": 57.36652941685261,
+      "accuracy_pct": 58.01393728222997,
+      "predicted_classes": 3,
+      "prediction_sha256": "267c66721cb025a6d7d2cc32100633b8bebeaeb07dd09e861369a7963733443a"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 3,
+      "seed": 43,
+      "macro_f1_pct": 57.36652941685261,
+      "accuracy_pct": 58.01393728222997,
+      "predicted_classes": 3,
+      "prediction_sha256": "267c66721cb025a6d7d2cc32100633b8bebeaeb07dd09e861369a7963733443a"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 3,
+      "seed": 44,
+      "macro_f1_pct": 57.36652941685261,
+      "accuracy_pct": 58.01393728222997,
+      "predicted_classes": 3,
+      "prediction_sha256": "267c66721cb025a6d7d2cc32100633b8bebeaeb07dd09e861369a7963733443a"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 3,
+      "seed": 45,
+      "macro_f1_pct": 57.36652941685261,
+      "accuracy_pct": 58.01393728222997,
+      "predicted_classes": 3,
+      "prediction_sha256": "267c66721cb025a6d7d2cc32100633b8bebeaeb07dd09e861369a7963733443a"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 3,
+      "seed": 46,
+      "macro_f1_pct": 57.36652941685261,
+      "accuracy_pct": 58.01393728222997,
+      "predicted_classes": 3,
+      "prediction_sha256": "267c66721cb025a6d7d2cc32100633b8bebeaeb07dd09e861369a7963733443a"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 6,
+      "seed": 42,
+      "macro_f1_pct": 33.89428485295575,
+      "accuracy_pct": 34.45121951219512,
+      "predicted_classes": 6,
+      "prediction_sha256": "cfc48cd7277cad6e8036c2a24e6574375c47ebcc5b74142a3387896e644bdefd"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 6,
+      "seed": 43,
+      "macro_f1_pct": 33.89428485295575,
+      "accuracy_pct": 34.45121951219512,
+      "predicted_classes": 6,
+      "prediction_sha256": "cfc48cd7277cad6e8036c2a24e6574375c47ebcc5b74142a3387896e644bdefd"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 6,
+      "seed": 44,
+      "macro_f1_pct": 33.89428485295575,
+      "accuracy_pct": 34.45121951219512,
+      "predicted_classes": 6,
+      "prediction_sha256": "cfc48cd7277cad6e8036c2a24e6574375c47ebcc5b74142a3387896e644bdefd"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 6,
+      "seed": 45,
+      "macro_f1_pct": 33.89428485295575,
+      "accuracy_pct": 34.45121951219512,
+      "predicted_classes": 6,
+      "prediction_sha256": "cfc48cd7277cad6e8036c2a24e6574375c47ebcc5b74142a3387896e644bdefd"
+    },
+    {
+      "model": "Logistic Regression",
+      "classes": 6,
+      "seed": 46,
+      "macro_f1_pct": 33.89428485295575,
+      "accuracy_pct": 34.45121951219512,
+      "predicted_classes": 6,
+      "prediction_sha256": "cfc48cd7277cad6e8036c2a24e6574375c47ebcc5b74142a3387896e644bdefd"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 3,
+      "seed": 42,
+      "macro_f1_pct": 57.56265420099423,
+      "accuracy_pct": 58.84146341463414,
+      "predicted_classes": 3,
+      "prediction_sha256": "86712c5c36cc47c7662cb551977424cd97511f320442ba614af1c5a9ccd44705"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 3,
+      "seed": 43,
+      "macro_f1_pct": 57.56265420099423,
+      "accuracy_pct": 58.84146341463414,
+      "predicted_classes": 3,
+      "prediction_sha256": "53c26c3db4e1afc49f87b0508200448750e20ce37be752ffd125a433bfd21faf"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 3,
+      "seed": 44,
+      "macro_f1_pct": 57.56265420099423,
+      "accuracy_pct": 58.84146341463414,
+      "predicted_classes": 3,
+      "prediction_sha256": "aa0bb3796cd6e52202a3e384260b133e2288ff85447f61230eaf09c09e757a0a"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 3,
+      "seed": 45,
+      "macro_f1_pct": 57.56265420099423,
+      "accuracy_pct": 58.84146341463414,
+      "predicted_classes": 3,
+      "prediction_sha256": "2aae4e7a86dca74b2b34c0540cc9236c17bd270592445e51ea9f4ac770be51eb"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 3,
+      "seed": 46,
+      "macro_f1_pct": 57.56265420099423,
+      "accuracy_pct": 58.84146341463414,
+      "predicted_classes": 3,
+      "prediction_sha256": "d628ce291eecf293856494a4c9028f1f6463223e9f4f357b8204a2672702b48c"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 6,
+      "seed": 42,
+      "macro_f1_pct": 34.90797174930134,
+      "accuracy_pct": 36.71602787456446,
+      "predicted_classes": 6,
+      "prediction_sha256": "f5079677f58b96e6879d7eed1edff79769d0ac51e2b5a632a20c21d4dbf10070"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 6,
+      "seed": 43,
+      "macro_f1_pct": 34.90797174930134,
+      "accuracy_pct": 36.71602787456446,
+      "predicted_classes": 6,
+      "prediction_sha256": "b08b76d845e728fc40635d8f2dc8e0b599af498f0675c3067741e4a4b7e2a7a0"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 6,
+      "seed": 44,
+      "macro_f1_pct": 34.90797174930134,
+      "accuracy_pct": 36.71602787456446,
+      "predicted_classes": 6,
+      "prediction_sha256": "e71153a6db80e060812062122ebaf541faff9e132fd0889bc71ebc648b0c4df6"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 6,
+      "seed": 45,
+      "macro_f1_pct": 34.90797174930134,
+      "accuracy_pct": 36.71602787456446,
+      "predicted_classes": 6,
+      "prediction_sha256": "619f617d861d907da065cc54485d05f3fe14b01dd28995b7551b83490aa0504d"
+    },
+    {
+      "model": "TF-IDF + SVM",
+      "classes": 6,
+      "seed": 46,
+      "macro_f1_pct": 34.90797174930134,
+      "accuracy_pct": 36.71602787456446,
+      "predicted_classes": 6,
+      "prediction_sha256": "5251ebc075f017dbe800c7548d06e7ba210709949ad9ce1f2c9df76ee6837855"
+    }
+  ],
+  "scope_note": "Only the archived classical runs were recovered. Unavailable model conditions are not in this archive; they are not asserted unfinished in Colab. This protocol is not section4_gpu_v2.",
+  "protocol_id": "cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5"
+}

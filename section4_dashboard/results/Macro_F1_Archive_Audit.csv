@@ -1,0 +1,17 @@
+model,classes,completed_seeds,expected_seeds,macro_f1_mean_pct,sample_sd_pp,collapsed_runs,status,protocol_id
+Logistic Regression,3,5,5,57.36652941685261,0.0,0,complete,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+Logistic Regression,6,5,5,33.89428485295575,0.0,0,complete,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+TF-IDF + SVM,3,5,5,57.56265420099423,0.0,0,complete,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+TF-IDF + SVM,6,5,5,34.90797174930134,0.0,0,complete,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+GAT,3,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+GAT,6,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+APPNP,3,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+APPNP,6,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+Two-view MLP,3,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+Two-view MLP,6,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+RoBERTa-large,3,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+RoBERTa-large,6,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+DeBERTa-v3-large,3,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+DeBERTa-v3-large,6,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+DetoxSocMed,3,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
+DetoxSocMed,6,0,5,,,0,not in archive,cdadd10d5c51b6ae5b6028aa886ac97c80942d8cf5b736938a37aabfa689dbb5
