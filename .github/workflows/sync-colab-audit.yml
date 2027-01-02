@@ -1,0 +1,42 @@
+name: Sync verified Colab audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: detoxsocmed-audit-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Pull approved aggregates from Drive and publish
+        env:
+          RCLONE_CONFIG_TEXT: ${{ secrets.DETOX_RCLONE_CONFIG }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -z "${RCLONE_CONFIG_TEXT:-}" ]; then
+            echo "::notice::Drive authorization is not configured. Set DETOX_RCLONE_CONFIG using the Linux setup command."
+            exit 0
+          fi
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          printf '%s\n' "$RCLONE_CONFIG_TEXT" > "$work/rclone.conf"
+          unset RCLONE_CONFIG_TEXT
+          if ! command -v rclone >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y rclone
+          fi
+          remote='gdrive:DetoxSocMed_Reviewer_Experiments/section4_gpu_v2'
+          mkdir "$work/audit"
+          for file in protocol.json Macro_F1_Audit.csv Macro_F1_Verified_Seeds.csv; do
+            rclone --config "$work/rclone.conf" copyto "$remote/$file" "$work/audit/$file" --retries 2 --low-level-retries 2 --max-size 1M
+          done
+          curl -fsSL --max-time 30 'https://raw.githubusercontent.com/damyd2/DetoxSocMed-MD/a256cac08c1852e4e31fc7771aa1a75fa0bfcbc7/scripts/publish_verified_audit.py' -o "$work/publish.py"
+          printf '%s  %s\n' '479d0ddff402ca3f03c11c244012caf8b2ba037cbf5c455339208c87ffa4f82e' "$work/publish.py" | sha256sum -c -
+          python3 "$work/publish.py" --source "$work/audit"
