@@ -1,0 +1,25 @@
+# Run from a persistent Docker host, not an ephemeral VS Code container.
+# The Docker daemon must be running independently of VS Code.
+services:
+  dashboard:
+    build:
+      context: ./deployment/dashboard
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:8502:8502"
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      DETOXSOCMED_COLAB_URL: "${DETOXSOCMED_COLAB_URL:-https://colab.research.google.com/github/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/LIAR2_Colab_Analysis.ipynb}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8502/_stcore/health', timeout=4).read() == b'ok'"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
