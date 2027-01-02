@@ -22,8 +22,8 @@ jobs:
           set -euo pipefail
           umask 077
           if [ -z "${RCLONE_CONFIG_TEXT:-}" ]; then
-            echo "::notice::Drive authorization is not configured. Set DETOX_RCLONE_CONFIG using the Linux setup command."
-            exit 0
+            echo "::error::Drive authorization is not configured. Set DETOX_RCLONE_CONFIG using the Linux setup command."
+            exit 1
           fi
           work="$(mktemp -d)"
           trap 'rm -rf "$work"' EXIT
