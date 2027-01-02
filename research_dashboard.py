@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +20,33 @@ st.set_page_config(
 
 st.title("DetoxSocMed-MD")
 st.subheader("LIAR2 Research Analysis Dashboard")
+
+# Research platform links. An optional local environment variable can point
+# to a private Colab notebook without publishing its URL in this repository.
+colab_url = os.getenv(
+    "DETOXSOCMED_COLAB_URL",
+    "https://colab.research.google.com/github/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/LIAR2_Colab_Analysis.ipynb",
+)
+github_col, colab_col, vscode_col = st.columns(3)
+with github_col:
+    st.link_button(
+        "GitHub · Source code",
+        "https://github.com/damyd2/DetoxSocMed-MD/tree/research/experimental-evaluation",
+        use_container_width=True,
+    )
+with colab_col:
+    st.link_button(
+        "Google Colab · Experiments",
+        colab_url,
+        use_container_width=True,
+    )
+with vscode_col:
+    st.link_button(
+        "Visual Studio Code · Web editor",
+        "https://github.dev/damyd2/DetoxSocMed-MD/tree/research/experimental-evaluation",
+        use_container_width=True,
+    )
+st.divider()
 
 st.sidebar.header("Research Navigation")
 
