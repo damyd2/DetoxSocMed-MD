@@ -10,7 +10,7 @@ main{max-width:1260px;margin:auto;padding:32px 32px 48px}.hero{background:linear
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:26px}.hero-meta{border-left:0;border-top:1px solid #577489;padding:15px 0 0;grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.nav{padding:15px 20px}.navlinks{gap:12px}main{padding:23px 20px 36px}.platforms{gap:12px}}
 @media(max-width:590px){.nav{align-items:flex-start;flex-direction:column;gap:11px}.platforms{grid-template-columns:1fr}.mapping{grid-template-columns:1fr}.metric{padding:16px}.metric strong{font-size:1.7rem}.card{padding:17px}.chartrow{grid-template-columns:85px 1fr 70px;gap:8px}.hero{padding:23px}.hero-meta{grid-template-columns:1fr}.navlinks a{font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body>
+</style><style>.result-scroll{overflow-x:auto;margin:16px 0}.result-table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}.result-table th,.result-table td{padding:10px 12px;border-bottom:1px solid #dce5ef;white-space:nowrap}.result-table th{background:#eef4fa;color:#25364b}.result-table tbody tr:hover{background:#f2f6fb}#auditStatus{color:#37566f;font-size:.9rem}#refreshAudit:disabled{opacity:.55;cursor:wait}</style></head><body>
 <a class="skip" href="#main">Skip to dashboard</a>
 <header><div class="nav"><a class="brand" href="#main"><span class="mark" aria-hidden="true">DS</span>DetoxSocMed-MD</a><nav class="navlinks" aria-label="Dashboard navigation"><a href="#dataset">Dataset</a><a href="#experiments">Experiments</a><a href="#resources">Resources</a></nav></div></header>
 <main id="main">
@@ -35,8 +35,11 @@ main{max-width:1260px;margin:auto;padding:32px 32px 48px}.hero{background:linear
 <div id="classChart" class="chart" aria-live="polite"></div><button class="btnsecondary" id="export">Download class counts CSV</button><noscript><p class="muted">Original counts: Pants on fire 3,031; False 6,605; Barely true 3,603; Half true 3,709; Mostly true 3,429; True 2,585.</p></noscript></article>
 </div>
 <div class="card" style="margin-top:16px"><h3>Three-class mapping</h3><div class="mapping"><div class="mapitem"><strong>False</strong><small>Pants on fire + False</small></div><div class="mapitem"><strong>Suspicious</strong><small>Barely true + Half true</small></div><div class="mapitem"><strong>True</strong><small>Mostly true + True</small></div></div></div></section>
-<section id="experiments" class="section"><h2>Experimental evaluation</h2><article class="card"><span class="status">Results not imported</span><h3>Model performance and ablation studies</h3><p class="muted">The expected comparative result tables were not available at the paths used by the Streamlit dashboard when this version was prepared. No model scores, significance claims or pending RoBERTa/DeBERTa runs are presented as completed.</p><div class="sources"><a href="https://github.com/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/research_dashboard.py" target="_blank" rel="noopener noreferrer">Streamlit analysis source</a><a href="https://github.com/damyd2/DetoxSocMed-MD/tree/research/experimental-evaluation" target="_blank" rel="noopener noreferrer">Experimental branch</a></div></article></section>
-<section class="section"><h2>Dataset sources</h2><article class="card"><div class="sources"><a href="https://github.com/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/README.md" target="_blank" rel="noopener noreferrer">Repository benchmark statistics</a><a href="https://huggingface.co/datasets/chengxuphd/liar2" target="_blank" rel="noopener noreferrer">LIAR2 dataset</a><a href="https://doi.org/10.1109/ACCESS.2024.3418340" target="_blank" rel="noopener noreferrer">LIAR2 benchmark paper</a></div><p class="sourcefooter">Dataset counts verified against the public repository README. Three-class counts are sums of the six original labels. Snapshot prepared 2 January 2027. This static dashboard does not run model training or automatically synchronize Colab experiments.</p></article></section>
+<section id="experiments" class="section"><h2>Experimental evaluation</h2>
+<article class="card"><h3>Historical six-class test results</h3><p class="subtitle">Recomputed from 2,296 unique saved LIAR2 test predictions · single run, not five-seed means</p><div class="result-scroll"><table class="result-table"><thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro-F1</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Statement-only GCN</td><td>28.75%</td><td>12.31%</td><td>Historical run</td></tr><tr><td>Metadata-only GCN</td><td>24.17%</td><td>18.58%</td><td>Historical run</td></tr><tr><td>Two-view GCN</td><td>23.34%</td><td>19.10%</td><td>Historical run</td></tr><tr><td>Hybrid three-layer model</td><td>30.62%</td><td>29.12%</td><td>Historical run</td></tr><tr><td>Two-view MLP (no graph)</td><td>28.75%</td><td>27.86%</td><td>Historical run</td></tr><tr><td>Majority baseline (False)</td><td>28.75%</td><td>7.44%</td><td>Single-label baseline</td></tr></tbody></table></div><div class="sources"><a href="https://github.com/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/liar2/results/six_class/liar2_six_class_test_predictions.csv" target="_blank" rel="noopener noreferrer">Saved prediction source</a><a href="https://github.com/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/liar2/results/six_class/liar2_six_class_analysis.md" target="_blank" rel="noopener noreferrer">Experiment report</a></div><p class="muted">Snapshot verified 2 January 2027 against prediction blob acc76be7084669701626861ec78e5a5906da75b4. Macro-F1 is equally weighted across the six labels. No uncertainty or significance claim is inferred from one run.</p></article>
+<article class="card" style="margin-top:16px"><div class="cardhead"><div><h3>Five-seed comparative audit</h3><p class="subtitle">Automatically checks public GitHub results on opening and every five minutes while this page is open.</p></div><button class="btnsecondary" id="refreshAudit">Refresh results</button></div>
+<p id="auditStatus" role="status" aria-live="polite">Checking audit availability…</p><div class="result-scroll"><table class="result-table"><thead><tr><th scope="col">Model</th><th scope="col">Classes</th><th scope="col">Seeds</th><th scope="col">Macro-F1 mean ± SD (pp)</th><th scope="col">Status</th></tr></thead><tbody id="auditRows"><tr><td>Logistic Regression</td><td>3</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>Logistic Regression</td><td>6</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>TF-IDF + SVM</td><td>3</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>TF-IDF + SVM</td><td>6</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>GAT</td><td>3</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>GAT</td><td>6</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>APPNP</td><td>3</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>APPNP</td><td>6</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>Two-view MLP</td><td>3</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>Two-view MLP</td><td>6</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>RoBERTa-large</td><td>3</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>RoBERTa-large</td><td>6</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>DeBERTa-v3-large</td><td>3</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>DeBERTa-v3-large</td><td>6</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>DetoxSocMed</td><td>3</td><td>—</td><td>—</td><td>Audit not loaded</td></tr><tr><td>DetoxSocMed</td><td>6</td><td>—</td><td>—</td><td>Audit not loaded</td></tr></tbody></table></div><div class="sources"><a href="https://github.com/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/section4_dashboard/results/Macro_F1_Audit.csv" target="_blank" rel="noopener noreferrer">GitHub audit CSV</a><a href="https://colab.research.google.com/github/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/DetoxSocMed_Colab_Result_Sync.ipynb" target="_blank" rel="noopener noreferrer">Google Colab result publisher</a></div><p class="muted">Only complete, non-collapsed five-seed rows from a single valid protocol display scores. The Colab publisher must run when experiments finish; private Drive files are not read directly from this public site. Aggregate validation is not independent verification of training.</p><noscript><p>Enable JavaScript to refresh the public audit.</p></noscript></article></section>
+<section class="section"><h2>Dataset sources</h2><article class="card"><div class="sources"><a href="https://github.com/damyd2/DetoxSocMed-MD/blob/research/experimental-evaluation/README.md" target="_blank" rel="noopener noreferrer">Repository benchmark statistics</a><a href="https://huggingface.co/datasets/chengxuphd/liar2" target="_blank" rel="noopener noreferrer">LIAR2 dataset</a><a href="https://doi.org/10.1109/ACCESS.2024.3418340" target="_blank" rel="noopener noreferrer">LIAR2 benchmark paper</a></div><p class="sourcefooter">Dataset counts verified against the public repository README. Three-class counts are sums of the six original labels. Snapshot prepared 2 January 2027. The comparative audit is checked automatically from public GitHub results. Colab training and publishing run separately.</p></article></section>
 </main><footer>DetoxSocMed-MD · Research dashboard · All displayed counts are from the LIAR2 benchmark.</footer>
 <script>
 "use strict";
@@ -60,4 +63,58 @@ function render(){
 six.addEventListener("click",()=>{mode=6;render()});three.addEventListener("click",()=>{mode=3;render()});
 document.getElementById("export").addEventListener("click",()=>{const csv=["label,count,percent",...rows().map(([label,n])=>[label,n,(n/total*100).toFixed(4)].join(","))].join("\n")+"\n";const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="liar2_"+mode+"_class_counts.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 render();
+
+const auditModels=["Logistic Regression","TF-IDF + SVM","GAT","APPNP","Two-view MLP","RoBERTa-large","DeBERTa-v3-large","DetoxSocMed"];
+const fields=["model","classes","completed_seeds","expected_seeds","macro_f1_mean_pct","sample_sd_pp","collapsed_runs","status","protocol_id"];
+const auditURL="https://raw.githubusercontent.com/damyd2/DetoxSocMed-MD/research/experimental-evaluation/section4_dashboard/results/Macro_F1_Audit.csv";
+function parseAudit(text){
+ if(text.length>1000000)throw Error("Audit exceeds size limit");
+ const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
+ if(lines.shift()!==fields.join(",")||lines.length!==16)throw Error("Invalid audit shape");
+ const protocols=new Set(), keys=new Set();
+ const result=lines.map(line=>{
+  const a=line.split(",");if(a.length!==9)throw Error("Invalid audit row");
+  const [model,cl,n,e,mean,sd,c,status,protocol]=a;
+  const int=x=>/^\d+$/.test(x)?Number(x):NaN;
+  const cls=int(cl), seeds=int(n), expected=int(e), collapse=int(c);
+  if(!auditModels.includes(model)||![3,6].includes(cls)||!(expected===5&&collapse>=0&&collapse<=seeds&&seeds<=5)||! /^[a-f0-9]{64}$/.test(protocol)||! /^[a-zA-Z0-9_ -]{1,60}$/.test(status))throw Error("Invalid audit metadata");
+  const numeric=x=>x===""?null: Number(x);
+  if([mean,sd].some(x=>x!==""&&!/^\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(x)))throw Error("Invalid score");
+  const m=numeric(mean),s=numeric(sd);
+  if((m!==null&&(!Number.isFinite(m)||m<0||m>100))||(s!==null&&(!Number.isFinite(s)||s<0)))throw Error("Invalid score range");
+  const complete=status==="complete";
+  if(complete&&(seeds!==5||collapse!==0||m===null||s===null))throw Error("Incomplete row marked complete");
+  const key=model+"|"+cls;if(keys.has(key))throw Error("Duplicate model/classes");keys.add(key);protocols.add(protocol);
+  return {model,cls,seeds,collapse,m,s,complete,status,protocol};
+ });
+ if(keys.size!==16||protocols.size!==1)throw Error("Mixed protocols or missing conditions");
+ return result.sort((a,b)=>auditModels.indexOf(a.model)-auditModels.indexOf(b.model)||a.cls-b.cls);
+}
+function renderAudit(rows, fallback){
+ const body=document.getElementById("auditRows");body.replaceChildren();
+ const data=rows||auditModels.flatMap(model=>[3,6].map(cls=>({model,cls})));
+ for(const r of data){
+  const tr=document.createElement("tr");
+  for(const v of [r.model,r.cls,r.seeds===undefined?"—":r.seeds+"/5",r.complete?r.m.toFixed(2)+" ± "+r.s.toFixed(2):"—",r.complete?"Complete":(r.status?(r.collapse?r.status+" · collapse flagged":r.status):fallback)]){
+   const cell=document.createElement("td");cell.textContent=v;tr.append(cell);
+  }body.append(tr);
+ }
+}
+let auditBusy=false;
+async function refreshAudit(){
+ if(auditBusy)return;auditBusy=true;
+ const status=document.getElementById("auditStatus"),button=document.getElementById("refreshAudit");
+ button.disabled=true;status.textContent="Checking GitHub…";
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),15000);
+ try{
+  const res=await fetch(auditURL,{cache:"no-store",signal:ctl.signal});
+  if(res.status===404){renderAudit(null,"Not published");status.textContent="No comparative audit published on GitHub yet. Checked "+new Date().toLocaleString();return;}
+  if(!res.ok)throw Error("GitHub HTTP "+res.status);
+  const rows=parseAudit(await res.text());renderAudit(rows);
+  status.textContent=rows.filter(r=>r.complete).length+" of 16 conditions complete · Protocol "+rows[0].protocol.slice(0,12)+"… · Updated "+new Date().toLocaleString();
+ }catch(e){renderAudit(null,"Unavailable");status.textContent="Audit unavailable or failed validation: "+e.message+". No scores imported.";}
+ finally{clearTimeout(timeout);button.disabled=false;auditBusy=false;}
+}
+document.getElementById("refreshAudit").addEventListener("click",refreshAudit);
+refreshAudit();setInterval(refreshAudit,300000);
 </script></body></html>
